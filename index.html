@@ -1,0 +1,256 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rahul Goyal | Learning & Development Portfolio</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Arial, sans-serif;
+      background: #f7f8fc;
+      color: #263248;
+      line-height: 1.7;
+    }
+    header {
+      background: #172554;
+      color: white;
+      padding: 22px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    header h2 { font-size: 21px; }
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 18px;
+      font-size: 14px;
+    }
+    nav a:hover { color: #93c5fd; }
+    .hero {
+      background: linear-gradient(135deg, #172554, #3156a3);
+      color: white;
+      padding: 90px 8%;
+      text-align: center;
+    }
+    .hero .tag {
+      color: #bfdbfe;
+      letter-spacing: 2px;
+      font-size: 13px;
+      text-transform: uppercase;
+    }
+    .hero h1 { font-size: 43px; margin: 15px 0; }
+    .hero p {
+      max-width: 680px;
+      margin: auto;
+      color: #e0eaff;
+      font-size: 17px;
+    }
+    .btn {
+      display: inline-block;
+      margin-top: 25px;
+      background: white;
+      color: #172554;
+      padding: 11px 24px;
+      border-radius: 7px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    section { padding: 65px 9%; }
+    .section-title {
+      text-align: center;
+      font-size: 29px;
+      color: #172554;
+      margin-bottom: 30px;
+    }
+    .about {
+      max-width: 850px;
+      margin: auto;
+      text-align: center;
+      color: #526078;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 22px;
+      margin-top: 28px;
+    }
+    .card {
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 4px 18px rgba(20, 35, 70, 0.07);
+    }
+    .card h3 { color: #24458b; margin-bottom: 10px; }
+    .card p { color: #647087; font-size: 15px; }
+    .tag-list {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 25px;
+    }
+    .tag-list span {
+      background: #e4ebff;
+      color: #24458b;
+      padding: 9px 17px;
+      border-radius: 25px;
+      font-size: 14px;
+    }
+    .education {
+      text-align: center;
+      max-width: 650px;
+      margin: auto;
+    }
+    .contact {
+      background: #eaf0ff;
+      text-align: center;
+    }
+    footer {
+      background: #172554;
+      color: #dbeafe;
+      text-align: center;
+      padding: 20px;
+      font-size: 13px;
+    }
+    @media(max-width: 600px) {
+      .hero h1 { font-size: 32px; }
+      nav a { margin-left: 8px; }
+      section { padding: 45px 6%; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h2>Rahul Goyal</h2>
+  <nav>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#education">Education</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <div class="tag">Learning • Growth • Development</div>
+  <h1>Hello, I'm Rahul Goyal</h1>
+  <p>
+    An aspiring Learning & Development professional
+    passionate about learning, personal growth,
+    communication and employee well-being.
+  </p>
+  <a class="btn" href="#about">Explore My Portfolio</a>
+</div>
+
+<section id="about">
+  <h2 class="section-title">About Me</h2>
+  <div class="about">
+    <p>
+      I am a Computer Science Engineering graduate with
+      a strong interest in Learning and Development.
+      I believe continuous learning and personal growth
+      help individuals build confidence and improve their
+      capabilities.
+    </p>
+    <p style="margin-top:15px">
+      I have completed a wellness coaching programme and
+      conducted more than 20 informal sessions for friends
+      and family around yoga, meditation and motivation.
+      I have also created educational presentations on
+      mind, wellness and personal development.
+    </p>
+    <p style="margin-top:15px">
+      I am looking forward to beginning my professional
+      journey in Learning & Development.
+    </p>
+  </div>
+</section>
+
+<section id="skills" style="background:#eef2ff">
+  <h2 class="section-title">My Skills & Interests</h2>
+  <div class="tag-list">
+    <span>Communication</span>
+    <span>Presentation Skills</span>
+    <span>Active Listening</span>
+    <span>Motivation</span>
+    <span>Wellness Coaching</span>
+    <span>Yoga & Meditation</span>
+    <span>Personal Development</span>
+    <span>Learning & Development</span>
+  </div>
+</section>
+
+<section id="projects">
+  <h2 class="section-title">My Learning Projects</h2>
+  <p class="about">
+    Self-created educational presentations reflecting
+    my interest in learning, wellness and personal growth.
+  </p>
+  <div class="cards">
+    <div class="card">
+      <h3>Understand Your Mind and Wellness</h3>
+      <p>
+        A 21-slide self-created presentation exploring
+        the conscious, subconscious and unconscious mind,
+        states of mind, information processing and wellness.
+      </p>
+    </div>
+    <div class="card">
+      <h3>Law of Attraction</h3>
+      <p>
+        A 22-slide self-created presentation covering
+        positive affirmations, visualization, gratitude,
+        positivity and personal development.
+      </p>
+    </div>
+    <div class="card">
+      <h3>Informal Wellness Sessions</h3>
+      <p>
+        Conducted 20+ informal sessions for friends and
+        family involving yoga, meditation, motivation
+        and personal development.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="education" style="background:#eef2ff">
+  <h2 class="section-title">Education & Certification</h2>
+  <div class="cards">
+    <div class="card education">
+      <h3>Computer Science Engineering</h3>
+      <p>Chitkara University, Himachal Pradesh</p>
+      <p>2021 – 2025</p>
+    </div>
+    <div class="card education">
+      <h3>Train the Competent Wellness Coach</h3>
+      <p>Midas Touch</p>
+      <p>23 June – 3 July 2023 | Rishikesh</p>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <h2 class="section-title">Let's Connect</h2>
+  <p>
+    I am interested in opportunities in Learning
+    & Development and look forward to connecting
+    with professionals in this field.
+  </p>
+  <p style="margin-top:12px">
+    Email and LinkedIn details can be added here.
+  </p>
+</section>
+
+<footer>
+  © 2026 Rahul Goyal | Learning & Development Portfolio
+</footer>
+
+</body>
+</html>
