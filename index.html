@@ -4,794 +4,2127 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Rahul Goyal | L&D Portfolio</title>
+<title>Rahul Goyal | Learning & Development Portfolio</title>
+
+<meta name="description" content="Rahul Goyal - Computer Science Engineering graduate and aspiring Learning & Development professional. Explore my learning projects, skills, certifications and resume.">
+
+<meta name="theme-color" content="#101b35">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
+
+/* =========================
+   DESIGN SYSTEM
+========================= */
+
 :root {
-    --navy: #101c32;
-    --blue: #315efb;
-    --light-blue: #eaf0ff;
-    --text: #263247;
-    --muted: #68758a;
-    --white: #ffffff;
-    --background: #f6f8fc;
-    --border: #e7ebf2;
+    --bg: #f5f7fc;
+    --surface: #ffffff;
+    --text: #18243b;
+    --muted: #63718a;
+    --border: #e1e7f0;
+    --primary: #4355e8;
+    --navy: #101b35;
+    --shadow: 0 12px 35px rgba(25,40,80,.07);
+}
+
+[data-theme="dark"] {
+    --bg: #0b1220;
+    --surface: #131e30;
+    --text: #eef2ff;
+    --muted: #a7b5cd;
+    --border: #29364d;
+    --primary: #9caaff;
+    --shadow: 0 12px 35px rgba(0,0,0,.2);
 }
 
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+}
+
+html {
     scroll-behavior: smooth;
+    scroll-padding-top: 100px;
 }
 
 body {
-    font-family: 'DM Sans', sans-serif;
-    background: var(--background);
+    font-family: 'DM Sans', Arial, sans-serif;
+    background: var(--bg);
     color: var(--text);
-    line-height: 1.7;
+    line-height: 1.75;
+    transition: background .3s, color .3s;
 }
 
-h1, h2, h3, h4 {
-    font-family: 'Manrope', sans-serif;
+h1,h2,h3,h4 {
+    font-family: 'Manrope', Arial, sans-serif;
+    line-height: 1.3;
 }
 
 a {
     text-decoration: none;
+    color: inherit;
 }
 
-/* NAVIGATION */
+button {
+    font: inherit;
+    cursor: pointer;
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid #818cf8;
+    outline-offset: 5px;
+}
+
+::selection {
+    background: #c7d2fe;
+    color: #172554;
+}
+
+.container {
+    width: min(1160px, 92%);
+    margin: auto;
+}
+
+section {
+    scroll-margin-top: 95px;
+}
+
+.skip-link {
+    position: fixed;
+    top: -100px;
+    left: 20px;
+    background: white;
+    color: #101b35;
+    padding: 12px;
+    z-index: 2000;
+}
+
+.skip-link:focus {
+    top: 15px;
+}
+
+/* =========================
+   SCROLL PROGRESS
+========================= */
+
+#progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 4px;
+    width: 0%;
+    background: linear-gradient(90deg,#6366f1,#38bdf8,#2dd4bf);
+    z-index: 2000;
+}
+
+/* =========================
+   NAVIGATION
+========================= */
 
 .navbar {
-    background: rgba(255,255,255,0.96);
-    border-bottom: 1px solid var(--border);
     position: sticky;
     top: 0;
-    z-index: 100;
-    backdrop-filter: blur(10px);
+    z-index: 1000;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 4px 20px rgba(0,0,0,.03);
 }
 
 .nav-inner {
-    max-width: 1120px;
-    margin: auto;
-    padding: 17px 24px;
+    min-height: 76px;
     display: flex;
-    justify-content: space-between;
     align-items: center;
+    justify-content: space-between;
     gap: 20px;
 }
 
-.logo {
-    font-family: 'Manrope', sans-serif;
-    font-weight: 800;
-    font-size: 21px;
-    color: var(--navy);
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    flex-shrink: 0;
 }
 
-.logo span {
-    color: var(--blue);
+.brand-mark {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 13px;
+    background: linear-gradient(135deg,#4338ca,#2563eb);
+    color: white;
+    font-weight: 800;
+    font-family: 'Manrope',sans-serif;
+    box-shadow: 0 6px 15px rgba(67,56,202,.2);
+}
+
+.brand-name {
+    font-weight: 800;
+    font-size: 16px;
+}
+
+.brand-subtitle {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: var(--muted);
+    text-transform: uppercase;
 }
 
 .nav-links {
     display: flex;
-    gap: 25px;
-    flex-wrap: wrap;
+    align-items: center;
+    gap: 24px;
 }
 
 .nav-links a {
-    color: #526077;
-    font-size: 14px;
+    position: relative;
+    font-size: 13px;
     font-weight: 600;
+    color: var(--muted);
+    transition: color .25s;
+}
+
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    bottom: -7px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--primary);
+    transition: width .3s;
 }
 
 .nav-links a:hover {
-    color: var(--blue);
+    color: var(--primary);
 }
 
-/* HERO */
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+.nav-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.icon-button {
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    background: var(--bg);
+    color: var(--text);
+    display: grid;
+    place-items: center;
+    transition: .25s;
+}
+
+.icon-button:hover {
+    transform: translateY(-2px);
+    border-color: var(--primary);
+}
+
+#menuButton {
+    display: none;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 13px 21px;
+    border-radius: 11px;
+    font-size: 14px;
+    font-weight: 700;
+    border: 1px solid transparent;
+    transition: transform .25s, box-shadow .25s, background .25s;
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg,#4f46e5,#2563eb);
+    color: white;
+    box-shadow: 0 8px 25px rgba(59,80,230,.25);
+}
+
+.btn-primary:hover {
+    box-shadow: 0 12px 30px rgba(59,80,230,.4);
+}
+
+.btn-white {
+    background: white;
+    color: #18243b;
+}
+
+.btn-outline {
+    border-color: rgba(255,255,255,.35);
+    color: white;
+    background: rgba(255,255,255,.05);
+}
+
+.btn-outline:hover {
+    background: rgba(255,255,255,.15);
+}
+
+.btn-light {
+    border-color: var(--border);
+    background: var(--surface);
+    color: var(--text);
+}
+
+/* =========================
+   HERO
+========================= */
 
 .hero {
+    position: relative;
+    overflow: hidden;
     background:
-        radial-gradient(circle at 85% 20%, #284a83 0, transparent 35%),
-        linear-gradient(125deg, #101c32, #172c4e);
+        radial-gradient(circle at 90% 15%,rgba(99,102,241,.35),transparent 35%),
+        radial-gradient(circle at 10% 100%,rgba(14,165,233,.16),transparent 40%),
+        linear-gradient(125deg,#0b1429,#17294b);
     color: white;
-    padding: 100px 24px 90px;
+    padding: 90px 0 100px;
 }
 
-.hero-inner {
-    max-width: 1050px;
-    margin: auto;
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+    background-size: 48px 48px;
+    pointer-events: none;
 }
 
-.eyebrow {
-    display: inline-block;
-    color: #c6d6ff;
-    border: 1px solid rgba(255,255,255,0.25);
-    border-radius: 30px;
+.hero-grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.45fr 1fr;
+    gap: 65px;
+    align-items: center;
+}
+
+.availability {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
     padding: 7px 14px;
+    background: rgba(45,212,191,.1);
+    border: 1px solid rgba(45,212,191,.3);
+    border-radius: 30px;
+    color: #99f6e4;
     font-size: 12px;
-    letter-spacing: 1.3px;
-    text-transform: uppercase;
+    font-weight: 600;
     margin-bottom: 24px;
 }
 
+.status-dot {
+    width: 8px;
+    height: 8px;
+    background: #5eead4;
+    border-radius: 50%;
+    box-shadow: 0 0 12px #2dd4bf;
+}
+
+.hero-kicker {
+    color: #a9b8d8;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+
 .hero h1 {
-    font-size: clamp(40px, 7vw, 66px);
-    line-height: 1.12;
-    letter-spacing: -2px;
-    margin-bottom: 15px;
+    font-size: clamp(45px,6.5vw,82px);
+    font-weight: 800;
+    letter-spacing: -3px;
+    margin-bottom: 16px;
 }
 
 .hero h1 span {
-    color: #8eacff;
+    background: linear-gradient(90deg,#a5b4fc,#7dd3fc);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
 }
 
 .hero h2 {
-    font-size: clamp(18px, 3vw, 25px);
-    font-weight: 500;
-    color: #d7e2f7;
-    margin-bottom: 22px;
+    font-size: clamp(19px,2.5vw,27px);
+    color: #e2e8f0;
+    font-weight: 600;
+    margin-bottom: 20px;
 }
 
 .hero-description {
-    max-width: 650px;
-    color: #c3cee0;
+    color: #b9c7df;
+    max-width: 620px;
     font-size: 16px;
-    margin-bottom: 32px;
+    margin-bottom: 28px;
 }
 
 .hero-buttons {
     display: flex;
-    gap: 13px;
     flex-wrap: wrap;
+    gap: 12px;
 }
 
-.btn {
-    display: inline-block;
-    padding: 12px 21px;
-    border-radius: 7px;
-    font-size: 14px;
-    font-weight: 700;
-    transition: 0.2s ease;
+.hero-meta {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 30px;
 }
 
-.btn-primary {
-    background: var(--blue);
-    color: white;
+.hero-meta span {
+    font-size: 11px;
+    color: #bac9e3;
+    border: 1px solid rgba(255,255,255,.15);
+    padding: 6px 12px;
+    border-radius: 30px;
 }
 
-.btn-primary:hover {
-    background: #2149d8;
-    transform: translateY(-2px);
-}
+/* =========================
+   PROFILE PHOTO
+========================= */
 
-.btn-outline {
-    border: 1px solid #8294b2;
-    color: white;
-}
-
-.btn-outline:hover {
-    background: rgba(255,255,255,0.1);
-}
-
-/* COMMON SECTIONS */
-
-.container {
-    max-width: 1050px;
+.profile-area {
+    position: relative;
+    max-width: 365px;
     margin: auto;
-    padding: 75px 24px;
+    width: 100%;
 }
 
-.section-label {
-    color: var(--blue);
-    text-transform: uppercase;
-    letter-spacing: 2px;
+.profile-frame {
+    padding: 7px;
+    border-radius: 28px;
+    background: linear-gradient(135deg,#818cf8,#38bdf8,#2dd4bf);
+    box-shadow: 0 25px 70px rgba(0,0,0,.35);
+    transition: transform .45s, box-shadow .45s;
+}
+
+.profile-frame:hover {
+    transform: translateY(-8px) rotate(-1deg);
+    box-shadow: 0 30px 80px rgba(56,189,248,.2);
+}
+
+.profile-frame img {
+    display: block;
+    width: 100%;
+    height: 410px;
+    object-fit: cover;
+    object-position: center 20%;
+    border-radius: 22px;
+}
+
+.profile-caption {
+    position: relative;
+    margin: -28px 16px 0;
+    padding: 17px 20px;
+    border-radius: 15px;
+    background: #ffffff;
+    color: #17233b;
+    box-shadow: 0 10px 35px rgba(0,0,0,.15);
+}
+
+.profile-caption h3 {
+    font-size: 17px;
+    margin-bottom: 3px;
+}
+
+.profile-caption p {
+    color: #64748b;
     font-size: 12px;
-    font-weight: 700;
-    margin-bottom: 8px;
 }
 
-.section-title {
+/* =========================
+   HIGHLIGHT STRIP
+========================= */
+
+.highlights {
+    position: relative;
+    margin-top: -34px;
+    z-index: 2;
+}
+
+.highlight-grid {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+}
+
+.highlight {
+    padding: 24px 18px;
+    text-align: center;
+    border-right: 1px solid var(--border);
+    transition: background .3s;
+}
+
+.highlight:last-child {
+    border-right: none;
+}
+
+.highlight:hover {
+    background: var(--bg);
+}
+
+.highlight strong {
+    display: block;
+    font-family: 'Manrope',sans-serif;
     font-size: 31px;
-    color: var(--navy);
-    margin-bottom: 15px;
-    letter-spacing: -0.8px;
+    font-weight: 800;
+    color: var(--primary);
 }
 
-.section-intro {
+.highlight span {
+    font-size: 12px;
     color: var(--muted);
-    max-width: 700px;
+}
+
+/* =========================
+   SECTION HEADINGS
+========================= */
+
+.section {
+    padding: 85px 0 0;
+}
+
+.section-heading {
     margin-bottom: 30px;
 }
 
-/* ABOUT */
+.section-kicker {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
 
-.about-box {
+.section-kicker::before {
+    content: "";
+    width: 25px;
+    height: 2px;
+    background: var(--primary);
+}
+
+.section-heading h2 {
+    font-size: clamp(29px,4vw,39px);
+    letter-spacing: -1.2px;
+    margin-bottom: 10px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    max-width: 740px;
+    font-size: 15px;
+}
+
+/* =========================
+   COMMON CARDS
+========================= */
+
+.card {
+    position: relative;
+    overflow: hidden;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: var(--shadow);
+    transition: transform .3s, box-shadow .3s, border-color .3s;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    border-color: #818cf8;
+    box-shadow: 0 20px 45px rgba(50,65,130,.13);
+}
+
+.card h3 {
+    font-size: 20px;
+    margin-bottom: 13px;
+}
+
+.card p {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.card p + p {
+    margin-top: 14px;
+}
+
+/* =========================
+   ABOUT BENTO GRID
+========================= */
+
+.about-grid {
     display: grid;
     grid-template-columns: 1.5fr 1fr;
-    gap: 35px;
-    align-items: start;
+    gap: 20px;
 }
 
-.about-text p {
-    color: var(--muted);
-    margin-bottom: 15px;
+.about-main {
+    grid-row: span 2;
+    padding: 35px;
 }
 
-.about-highlight {
-    background: var(--light-blue);
-    border: 1px solid #dce5ff;
-    padding: 25px;
-    border-radius: 12px;
+.about-main h3 {
+    font-size: 25px;
 }
 
-.about-highlight h3 {
-    color: var(--navy);
-    font-size: 17px;
-    margin-bottom: 12px;
+.about-main p {
+    font-size: 15px;
 }
 
-.about-highlight p {
-    color: #52617c;
-    font-size: 14px;
+.purple-card {
+    background: linear-gradient(135deg,#312e81,#5145b8);
+    color: white;
+    border: none;
 }
 
-/* SKILLS */
-
-.skills-section {
-    background: white;
+.teal-card {
+    background: linear-gradient(135deg,#115e59,#0f766e);
+    color: white;
+    border: none;
 }
+
+.purple-card p,
+.teal-card p {
+    color: rgba(255,255,255,.84);
+}
+
+.card-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.7px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    opacity: .8;
+}
+
+/* =========================
+   SKILLS
+========================= */
 
 .skills-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 16px;
+    grid-template-columns: repeat(3,1fr);
+    gap: 18px;
 }
 
 .skill-card {
-    border: 1px solid var(--border);
-    background: #fff;
-    padding: 22px;
-    border-radius: 10px;
-    transition: 0.2s ease;
+    padding: 27px;
+    min-height: 220px;
+    border-radius: 18px;
+    border: 1px solid transparent;
+    transition: transform .3s, box-shadow .3s, border-color .3s;
 }
 
 .skill-card:hover {
-    border-color: #b8c9ff;
-    transform: translateY(-3px);
+    transform: translateY(-8px);
+    box-shadow: 0 18px 35px rgba(40,55,100,.12);
+    border-color: currentColor;
 }
 
-.skill-number {
-    color: var(--blue);
-    font-size: 12px;
-    font-weight: 700;
-    margin-bottom: 12px;
+.skill-blue {
+    background: #e8efff;
+    color: #2845a6;
+}
+
+.skill-purple {
+    background: #eee9ff;
+    color: #5b35a5;
+}
+
+.skill-green {
+    background: #e2f5ee;
+    color: #16634d;
+}
+
+.skill-orange {
+    background: #fff0df;
+    color: #9a4b13;
+}
+
+.skill-cyan {
+    background: #e0f4fc;
+    color: #126782;
+}
+
+.skill-pink {
+    background: #fce8f2;
+    color: #9c356b;
+}
+
+.skill-icon {
+    width: 49px;
+    height: 49px;
+    display: grid;
+    place-items: center;
+    border-radius: 14px;
+    background: rgba(255,255,255,.75);
+    font-size: 23px;
+    margin-bottom: 20px;
+    transition: transform .3s;
+}
+
+.skill-card:hover .skill-icon {
+    transform: scale(1.12) rotate(-5deg);
 }
 
 .skill-card h3 {
-    font-size: 16px;
-    color: var(--navy);
-    margin-bottom: 8px;
+    font-size: 18px;
+    margin-bottom: 9px;
 }
 
 .skill-card p {
     font-size: 13px;
-    color: var(--muted);
+    line-height: 1.7;
 }
 
-/* PROJECTS */
+/* =========================
+   PROJECTS
+========================= */
 
-.project-grid {
+.projects-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 20px;
+    grid-template-columns: repeat(2,1fr);
+    gap: 22px;
 }
 
 .project-card {
-    background: white;
     border: 1px solid var(--border);
-    border-radius: 13px;
-    padding: 27px;
+    border-radius: 22px;
+    overflow: hidden;
+    background: var(--surface);
+    box-shadow: var(--shadow);
     display: flex;
     flex-direction: column;
-    min-height: 280px;
-    transition: 0.2s ease;
+    transition: transform .35s, box-shadow .35s;
 }
 
 .project-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 12px 30px rgba(20,40,80,0.07);
+    transform: translateY(-8px);
+    box-shadow: 0 25px 50px rgba(40,50,100,.15);
 }
 
-.project-tag {
-    color: var(--blue);
-    background: var(--light-blue);
-    display: inline-block;
-    padding: 5px 10px;
-    border-radius: 20px;
+.project-cover {
+    position: relative;
+    min-height: 230px;
+    padding: 30px;
+    color: white;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.cover-one {
+    background: linear-gradient(135deg,#172554,#4338ca);
+}
+
+.cover-two {
+    background: linear-gradient(135deg,#064e3b,#0d9488);
+}
+
+.project-cover::after {
+    content: "";
+    position: absolute;
+    width: 230px;
+    height: 230px;
+    border: 35px solid rgba(255,255,255,.08);
+    border-radius: 50%;
+    right: -70px;
+    bottom: -90px;
+    transition: transform .5s;
+}
+
+.project-card:hover .project-cover::after {
+    transform: scale(1.3);
+}
+
+.project-number {
     font-size: 11px;
-    font-weight: 700;
-    margin-bottom: 18px;
-    width: fit-content;
+    letter-spacing: 2px;
+    color: rgba(255,255,255,.75);
 }
 
-.project-card h3 {
-    color: var(--navy);
-    font-size: 19px;
-    margin-bottom: 10px;
+.project-cover h3 {
+    position: relative;
+    z-index: 1;
+    font-size: clamp(25px,3vw,34px);
+    max-width: 330px;
+    letter-spacing: -.7px;
 }
 
-.project-card p {
+.slide-count {
+    font-size: 12px;
+    color: rgba(255,255,255,.85);
+}
+
+.project-body {
+    padding: 28px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.project-body p {
     color: var(--muted);
     font-size: 14px;
-    margin-bottom: 15px;
+    margin-bottom: 20px;
 }
 
-.project-card .btn {
+.tags {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+}
+
+.tag {
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--muted);
+    border-radius: 30px;
+    font-size: 11px;
+    padding: 5px 10px;
+}
+
+.project-body .btn {
     align-self: flex-start;
     margin-top: auto;
 }
 
-/* EXPERIENCE / INITIATIVES */
+/* =========================
+   PERSONAL INITIATIVES
+========================= */
 
-.initiative-box {
-    background: white;
-    border: 1px solid var(--border);
-    padding: 27px;
-    border-radius: 12px;
-}
-
-.initiative-box h3 {
-    color: var(--navy);
-    margin-bottom: 9px;
-}
-
-.initiative-box p {
-    color: var(--muted);
-    font-size: 14px;
-}
-
-/* EDUCATION */
-
-.education-grid {
+.initiative {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 18px;
-}
-
-.education-card {
-    background: white;
+    grid-template-columns: 230px 1fr;
+    gap: 35px;
+    align-items: center;
+    background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 11px;
-    padding: 25px;
+    border-radius: 22px;
+    padding: 35px;
+    box-shadow: var(--shadow);
 }
 
-.education-card h3 {
-    color: var(--navy);
-    font-size: 17px;
-    margin-bottom: 8px;
-}
-
-.education-card p {
-    color: var(--muted);
-    font-size: 14px;
-}
-
-.date {
-    color: var(--blue) !important;
-    font-weight: 700;
-    margin-top: 9px;
-}
-
-/* CONTACT */
-
-.contact-section {
-    background: var(--navy);
-    color: white;
+.initiative-number {
+    padding: 35px 20px;
     text-align: center;
-    padding: 70px 24px;
+    background: linear-gradient(135deg,#e0e7ff,#dbeafe);
+    color: #3730a3;
+    border-radius: 17px;
+    transition: transform .3s;
 }
 
-.contact-section h2 {
-    font-size: 31px;
+.initiative:hover .initiative-number {
+    transform: scale(1.04);
+}
+
+.initiative-number strong {
+    display: block;
+    font-size: 60px;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.initiative-number span {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.initiative-content h3 {
+    font-size: 24px;
     margin-bottom: 12px;
 }
 
-.contact-section > p {
-    color: #c1cee3;
-    margin-bottom: 28px;
+.initiative-content p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 18px;
 }
 
-.contact-links {
-    display: flex;
-    justify-content: center;
-    gap: 14px;
-    flex-wrap: wrap;
+/* =========================
+   EDUCATION
+========================= */
+
+.education-grid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 20px;
 }
 
-.contact-links a {
+.education-card {
+    border-top: 4px solid #6366f1;
+}
+
+.education-card:nth-child(2) {
+    border-top-color: #0d9488;
+}
+
+.education-date {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 15px;
+}
+
+.education-card h3 {
+    font-size: 21px;
+}
+
+.institute {
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+/* =========================
+   RESUME
+========================= */
+
+.resume-panel {
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 30px;
+    align-items: center;
+    background: linear-gradient(120deg,#1e1b4b,#4338ca,#1d4ed8);
     color: white;
-    border: 1px solid #536987;
-    border-radius: 7px;
-    padding: 10px 16px;
+    padding: 45px;
+    border-radius: 24px;
+    box-shadow: 0 15px 40px rgba(67,56,202,.18);
+}
+
+.resume-panel::before {
+    content: "";
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    right: -100px;
+    top: -120px;
+    border: 40px solid rgba(255,255,255,.07);
+    border-radius: 50%;
+}
+
+.resume-content,
+.resume-buttons {
+    position: relative;
+    z-index: 1;
+}
+
+.resume-content h2 {
+    font-size: 31px;
+    margin-bottom: 13px;
+}
+
+.resume-content p {
+    color: #dce4ff;
+    font-size: 14px;
+    max-width: 540px;
+}
+
+.resume-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* =========================
+   CONTACT
+========================= */
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 18px;
+}
+
+.contact-card {
+    display: block;
+    padding: 28px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    transition: transform .3s, border-color .3s, box-shadow .3s;
+}
+
+.contact-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--primary);
+    box-shadow: var(--shadow);
+}
+
+.contact-icon {
+    display: grid;
+    place-items: center;
+    width: 45px;
+    height: 45px;
+    border-radius: 12px;
+    background: #e0e7ff;
+    color: #3730a3;
+    font-size: 22px;
+    margin-bottom: 17px;
+}
+
+.contact-card h3 {
+    font-size: 18px;
+    margin-bottom: 6px;
+}
+
+.contact-card p {
+    color: var(--muted);
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.contact-link {
+    display: block;
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 700;
+    margin-top: 18px;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    margin-top: 85px;
+    background: #0c162a;
+    color: #a5b4cc;
+    padding: 45px 0 25px;
+}
+
+.footer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid rgba(255,255,255,.12);
+}
+
+.footer-top h3 {
+    color: white;
+    font-size: 22px;
+    margin-bottom: 6px;
+}
+
+.footer-top p {
     font-size: 13px;
 }
 
-.contact-links a:hover {
-    background: #29456d;
+.footer-bottom {
+    padding-top: 22px;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    font-size: 11px;
 }
 
-footer {
-    background: #0b1425;
-    color: #9eabc0;
-    text-align: center;
-    padding: 20px;
-    font-size: 12px;
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 17px;
+    font-size: 13px;
 }
 
-/* RESPONSIVE */
+.footer-links a:hover {
+    color: white;
+}
 
-@media(max-width: 750px) {
-    .nav-inner {
-        flex-direction: column;
-        gap: 12px;
+/* =========================
+   BACK TO TOP
+========================= */
+
+#backTop {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 45px;
+    height: 45px;
+    border: none;
+    border-radius: 13px;
+    background: #4338ca;
+    color: white;
+    font-size: 22px;
+    box-shadow: 0 8px 25px rgba(67,56,202,.3);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: .3s;
+    z-index: 900;
+}
+
+#backTop.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+#backTop:hover {
+    background: #312e81;
+}
+
+/* =========================
+   SCROLL ANIMATIONS
+========================= */
+
+.reveal-ready {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity .65s ease, transform .65s ease;
+}
+
+.reveal-ready.revealed {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media(max-width: 900px) {
+
+    .hero-grid {
+        gap: 35px;
     }
 
     .nav-links {
-        justify-content: center;
-        gap: 15px;
+        gap: 14px;
+    }
+
+    .skills-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .profile-frame img {
+        height: 350px;
+    }
+
+    .contact-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .contact-card:last-child {
+        grid-column: span 2;
+    }
+}
+
+@media(max-width: 720px) {
+
+    .nav-inner {
+        min-height: 68px;
+    }
+
+    #menuButton {
+        display: grid;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        padding: 22px 5%;
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+        box-shadow: var(--shadow);
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+    }
+
+    .nav-links.open {
+        display: flex;
     }
 
     .hero {
-        padding: 75px 22px;
+        padding: 60px 0 75px;
     }
 
-    .about-box,
-    .skills-grid,
-    .project-grid,
-    .education-grid {
+    .hero-grid {
         grid-template-columns: 1fr;
     }
 
-    .container {
-        padding: 55px 20px;
-    }
-
-    .section-title {
-        font-size: 26px;
-    }
-}
-
-@media(max-width: 400px) {
-    .nav-links {
-        gap: 10px;
-    }
-
-    .nav-links a {
-        font-size: 12px;
-    }
-
     .hero h1 {
-        letter-spacing: -1px;
+        letter-spacing: -2px;
+    }
+
+    .profile-area {
+        max-width: 290px;
+        margin-top: 15px;
+    }
+
+    .profile-frame img {
+        height: 330px;
+    }
+
+    .highlight-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .highlight:nth-child(2) {
+        border-right: none;
+    }
+
+    .highlight:nth-child(-n+2) {
+        border-bottom: 1px solid var(--border);
+    }
+
+    .section {
+        padding-top: 60px;
+    }
+
+    .about-grid,
+    .projects-grid,
+    .education-grid,
+    .contact-grid,
+    .resume-panel,
+    .initiative {
+        grid-template-columns: 1fr;
+    }
+
+    .about-main {
+        grid-row: auto;
+    }
+
+    .contact-card:last-child {
+        grid-column: auto;
+    }
+
+    .resume-panel {
+        padding: 30px;
+    }
+
+    .resume-buttons {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .initiative {
+        padding: 25px;
+        gap: 25px;
+    }
+
+    .footer-top,
+    .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
     }
 }
+
+@media(max-width: 420px) {
+
+    .skills-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-buttons .btn {
+        width: 100%;
+    }
+
+    .resume-buttons .btn {
+        width: 100%;
+    }
+
+    .card {
+        padding: 23px;
+    }
+
+    .brand-name {
+        font-size: 14px;
+    }
+
+    .brand-subtitle {
+        font-size: 9px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,*::before,*::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .reveal-ready {
+        opacity: 1;
+        transform: none;
+    }
+}
+
 </style>
 </head>
 
 <body>
 
+<a href="#main" class="skip-link">Skip to content</a>
+
+<div id="progress"></div>
+
 <!-- NAVIGATION -->
 
-<nav class="navbar">
-    <div class="nav-inner">
-        <a href="#" class="logo">RAHUL<span>.</span></a>
+<nav class="navbar" aria-label="Main navigation">
+    <div class="container nav-inner">
 
-        <div class="nav-links">
+        <a href="#home" class="brand">
+            <div class="brand-mark">RG</div>
+            <div>
+                <div class="brand-name">Rahul Goyal</div>
+                <span class="brand-subtitle">Personal Portfolio</span>
+            </div>
+        </a>
+
+        <div class="nav-links" id="navLinks">
+            <a href="#home">Home</a>
             <a href="#about">About</a>
             <a href="#skills">Skills</a>
             <a href="#projects">Projects</a>
             <a href="#education">Education</a>
+            <a href="#resume">Resume</a>
             <a href="#contact">Contact</a>
         </div>
+
+        <div class="nav-actions">
+            <button class="icon-button" id="themeButton"
+                aria-label="Switch to dark mode" title="Change theme">
+                ☾
+            </button>
+
+            <button class="icon-button" id="menuButton"
+                aria-label="Open navigation menu"
+                aria-controls="navLinks"
+                aria-expanded="false">
+                ☰
+            </button>
+        </div>
+
     </div>
 </nav>
 
+<main id="main">
+
 <!-- HERO SECTION -->
 
-<header class="hero">
-    <div class="hero-inner">
+<header class="hero" id="home">
+    <div class="container hero-grid">
 
-        <div class="eyebrow">
-            Learning & Development Portfolio
+        <div class="hero-content">
+
+            <div class="availability">
+                <span class="status-dot"></span>
+                Open to L&D Opportunities
+            </div>
+
+            <div class="hero-kicker">
+                Learn. Develop. Empower.
+            </div>
+
+            <h1>Rahul <span>Goyal</span></h1>
+
+            <h2>Aspiring Learning & Development Professional</h2>
+
+            <p class="hero-description">
+                A Computer Science Engineering graduate with a passion
+                for people development, meaningful learning experiences,
+                communication and continuous growth. Bringing together
+                analytical thinking and a people-focused approach
+                to learning.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="#projects" class="btn btn-primary">
+                    Explore My Work ↗
+                </a>
+
+                <a href="Rahul_Goyal_Resume.pdf"
+                   target="_blank" rel="noopener"
+                   class="btn btn-white">
+                    View Resume ↗
+                </a>
+
+                <a href="#contact" class="btn btn-outline">
+                    Let's Connect
+                </a>
+
+            </div>
+
+            <div class="hero-meta">
+                <span>Computer Science Engineering</span>
+                <span>Learning & Development</span>
+                <span>Wellness Coaching</span>
+            </div>
+
         </div>
 
-        <h1>Rahul <span>Goyal</span></h1>
+        <div class="profile-area">
 
-        <h2>Computer Science Engineering Graduate | Aspiring L&D Professional</h2>
+            <div class="profile-frame">
+                <img src="profile.jpg"
+                     alt="Rahul Goyal wearing formal business attire"
+                     width="365" height="410"
+                     fetchpriority="high">
+            </div>
 
-        <p class="hero-description">
-            Passionate about learning, people development and creating
-            meaningful learning experiences. Interested in training
-            coordination, coaching, communication and employee development.
-        </p>
+            <div class="profile-caption">
+                <h3>Rahul Goyal</h3>
+                <p>Engineering Graduate · L&D Aspirant</p>
+            </div>
 
-        <div class="hero-buttons">
-            <a href="#projects" class="btn btn-primary">
-                Explore My Projects
-            </a>
-
-            <a href="#contact" class="btn btn-outline">
-                Get in Touch
-            </a>
         </div>
 
     </div>
 </header>
 
-<!-- ABOUT -->
+<!-- KEY HIGHLIGHTS -->
 
-<section id="about" class="container">
+<div class="container highlights">
 
-    <div class="section-label">Introduction</div>
-    <h2 class="section-title">About Me</h2>
+    <div class="highlight-grid">
 
-    <div class="about-box">
+        <div class="highlight">
+            <strong>20+</strong>
+            <span>Informal Wellness Sessions</span>
+        </div>
 
-        <div class="about-text">
+        <div class="highlight">
+            <strong>02</strong>
+            <span>Learning Projects</span>
+        </div>
+
+        <div class="highlight">
+            <strong>43</strong>
+            <span>Presentation Slides Created</span>
+        </div>
+
+        <div class="highlight">
+            <strong>2025</strong>
+            <span>Engineering Graduation</span>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ABOUT ME -->
+
+<section id="about" class="section container">
+
+    <div class="section-heading reveal">
+        <div class="section-kicker">01 / Introduction</div>
+        <h2>About Me</h2>
+        <p>
+            Combining a technical academic foundation with
+            a genuine interest in human learning and development.
+        </p>
+    </div>
+
+    <div class="about-grid reveal">
+
+        <article class="card about-main">
+
+            <div class="card-label">My Journey</div>
+
+            <h3>From Technology to People Development</h3>
+
             <p>
                 I am a Computer Science Engineering graduate from
-                Chitkara University with a strong interest in Learning
-                & Development, employee learning and personal growth.
+                Chitkara University, Himachal Pradesh, with a strong
+                interest in Learning & Development, employee learning,
+                communication and personal development.
+            </p>
+
+            <p>
+                My engineering background has helped me develop
+                analytical thinking, structured problem-solving
+                and an adaptable approach to learning.
             </p>
 
             <p>
                 My interest in human development led me to complete
-                a wellness coaching programme, where I explored
-                communication, coaching, yoga, meditation, motivation
-                and leadership.
+                the Train the Competent Wellness Coach programme,
+                where I explored coaching, communication, leadership,
+                yoga, meditation and motivation.
             </p>
 
             <p>
-                I have also created educational presentations and
-                conducted more than 20 informal sessions for friends
-                and family around wellness and personal development.
+                I am now focused on building a career in Learning &
+                Development and contributing to structured learning
+                initiatives that support individual and organizational growth.
             </p>
 
-            <p>
-                I am keen to begin my professional journey in
-                Learning & Development and contribute to structured
-                learning initiatives within an organization.
-            </p>
-        </div>
+        </article>
 
-        <div class="about-highlight">
-            <h3>My Professional Interest</h3>
+        <article class="card purple-card">
+
+            <div class="card-label">Career Direction</div>
+
+            <h3>Learning & Development</h3>
+
             <p>
-                Learning & Development<br><br>
-                Training Coordination<br><br>
-                Employee Onboarding<br><br>
-                Coaching & Communication<br><br>
-                Learning Content Development
+                Interested in training coordination, employee
+                onboarding, learning content development and
+                employee development initiatives.
             </p>
-        </div>
+
+        </article>
+
+        <article class="card teal-card">
+
+            <div class="card-label">Personal Philosophy</div>
+
+            <h3>Continuous Growth</h3>
+
+            <p>
+                I believe meaningful learning begins with curiosity,
+                self-awareness, effective communication and
+                consistent improvement.
+            </p>
+
+        </article>
 
     </div>
+
 </section>
 
 <!-- SKILLS -->
 
-<section id="skills" class="skills-section">
-    <div class="container">
+<section id="skills" class="section container">
 
-        <div class="section-label">What I Bring</div>
-        <h2 class="section-title">Skills & Competencies</h2>
-
-        <p class="section-intro">
-            Areas of interest and foundational capabilities that
-            I am continuously developing for a career in L&D.
+    <div class="section-heading reveal">
+        <div class="section-kicker">02 / Capabilities</div>
+        <h2>Skills & Competencies</h2>
+        <p>
+            Foundational capabilities and areas of professional
+            interest that support my transition into L&D.
         </p>
-
-        <div class="skills-grid">
-
-            <div class="skill-card">
-                <div class="skill-number">01 / COMMUNICATION</div>
-                <h3>Communication Skills</h3>
-                <p>
-                    Verbal communication, active listening and
-                    interpersonal interaction.
-                </p>
-            </div>
-
-            <div class="skill-card">
-                <div class="skill-number">02 / PEOPLE</div>
-                <h3>Coaching & Motivation</h3>
-                <p>
-                    Interest in personal development, motivation
-                    and wellness coaching.
-                </p>
-            </div>
-
-            <div class="skill-card">
-                <div class="skill-number">03 / LEARNING</div>
-                <h3>Learning & Development</h3>
-                <p>
-                    Training coordination, employee learning
-                    and development initiatives.
-                </p>
-            </div>
-
-            <div class="skill-card">
-                <div class="skill-number">04 / CONTENT</div>
-                <h3>Presentation Development</h3>
-                <p>
-                    Creating structured educational content
-                    and learning presentations.
-                </p>
-            </div>
-
-            <div class="skill-card">
-                <div class="skill-number">05 / ANALYTICAL</div>
-                <h3>Analytical Thinking</h3>
-                <p>
-                    A Computer Science academic foundation
-                    with a structured approach to problem-solving.
-                </p>
-            </div>
-
-            <div class="skill-card">
-                <div class="skill-number">06 / GROWTH</div>
-                <h3>Continuous Learning</h3>
-                <p>
-                    Curiosity, adaptability and commitment
-                    to continuous personal and professional growth.
-                </p>
-            </div>
-
-        </div>
     </div>
+
+    <div class="skills-grid reveal">
+
+        <article class="skill-card skill-blue">
+            <div class="skill-icon" aria-hidden="true">◎</div>
+            <h3>Communication</h3>
+            <p>
+                Verbal communication, active listening,
+                interpersonal interaction and clear expression of ideas.
+            </p>
+        </article>
+
+        <article class="skill-card skill-purple">
+            <div class="skill-icon" aria-hidden="true">✦</div>
+            <h3>Coaching & Motivation</h3>
+            <p>
+                Foundational wellness coaching, motivation,
+                personal development and knowledge sharing.
+            </p>
+        </article>
+
+        <article class="skill-card skill-green">
+            <div class="skill-icon" aria-hidden="true">↗</div>
+            <h3>Learning & Development</h3>
+            <p>
+                Interest in training coordination, employee learning,
+                onboarding and development programmes.
+            </p>
+        </article>
+
+        <article class="skill-card skill-orange">
+            <div class="skill-icon" aria-hidden="true">▤</div>
+            <h3>Content Development</h3>
+            <p>
+                Creating educational presentations, organizing
+                information and structuring learning content.
+            </p>
+        </article>
+
+        <article class="skill-card skill-cyan">
+            <div class="skill-icon" aria-hidden="true">◇</div>
+            <h3>Analytical Thinking</h3>
+            <p>
+                Engineering-based problem-solving, logical thinking
+                and a structured approach to challenges.
+            </p>
+        </article>
+
+        <article class="skill-card skill-pink">
+            <div class="skill-icon" aria-hidden="true">✳</div>
+            <h3>Leadership & Adaptability</h3>
+            <p>
+                Collaborative mindset, creativity, willingness
+                to learn and commitment to continuous improvement.
+            </p>
+        </article>
+
+    </div>
+
 </section>
 
 <!-- PROJECTS -->
 
-<section id="projects" class="container">
+<section id="projects" class="section container">
 
-    <div class="section-label">My Work</div>
-    <h2 class="section-title">Learning Projects</h2>
-
-    <p class="section-intro">
-        Self-created educational presentations exploring
-        mindset, wellness and personal development.
-    </p>
-
-    <div class="project-grid">
-
-        <div class="project-card">
-            <div class="project-tag">21 SLIDES · WELLNESS</div>
-
-            <h3>Understand Your Mind and Wellness</h3>
-
-            <p>
-                An educational presentation exploring the conscious,
-                subconscious and unconscious mind, thought patterns,
-                state of mind and wellness.
-            </p>
-
-            <a class="btn btn-primary"
-               href="Understand%20your%20Mind%20and%20Wellness.pdf"
-               target="_blank"
-               rel="noopener">
-                View Presentation ↗
-            </a>
-        </div>
-
-        <div class="project-card">
-            <div class="project-tag">22 SLIDES · PERSONAL DEVELOPMENT</div>
-
-            <h3>Law of Attraction</h3>
-
-            <p>
-                A presentation exploring positive affirmations,
-                visualization, gratitude, positivity and
-                personal growth.
-            </p>
-
-            <a class="btn btn-primary"
-               href="LAW%20of%20ATTRACTION.pdf"
-               target="_blank"
-               rel="noopener">
-                View Presentation ↗
-            </a>
-        </div>
-
-    </div>
-</section>
-
-<!-- INFORMAL INITIATIVES -->
-
-<section class="container" style="padding-top:0;">
-
-    <div class="section-label">Personal Initiatives</div>
-    <h2 class="section-title">Wellness & Learning Sessions</h2>
-
-    <div class="initiative-box">
-        <h3>20+ Informal Sessions</h3>
-
+    <div class="section-heading reveal">
+        <div class="section-kicker">03 / Selected Work</div>
+        <h2>Learning Projects</h2>
         <p>
-            Conducted informal sessions for friends and family
-            around yoga, meditation, motivation and personal
-            development. These experiences helped me develop
-            an interest in guiding others and sharing knowledge.
+            Independently created educational presentations
+            exploring wellness, mindset and personal development.
         </p>
     </div>
+
+    <div class="projects-grid reveal">
+
+        <article class="project-card">
+
+            <div class="project-cover cover-one">
+
+                <div class="project-number">
+                    PROJECT 01 / WELLNESS
+                </div>
+
+                <h3>Understand Your Mind and Wellness</h3>
+
+                <div class="slide-count">
+                    21 Slides · Educational Presentation
+                </div>
+
+            </div>
+
+            <div class="project-body">
+
+                <p>
+                    A self-created presentation exploring the
+                    conscious, subconscious and unconscious mind,
+                    information processing, thought patterns,
+                    resourceful states and personal wellness.
+                </p>
+
+                <div class="tags">
+                    <span class="tag">Mindset</span>
+                    <span class="tag">Wellness</span>
+                    <span class="tag">Self-awareness</span>
+                    <span class="tag">Content Design</span>
+                </div>
+
+                <a href="Understand%20your%20Mind%20and%20Wellness.pdf"
+                   target="_blank"
+                   rel="noopener"
+                   class="btn btn-primary">
+                    View Presentation ↗
+                </a>
+
+            </div>
+
+        </article>
+
+        <article class="project-card">
+
+            <div class="project-cover cover-two">
+
+                <div class="project-number">
+                    PROJECT 02 / PERSONAL GROWTH
+                </div>
+
+                <h3>Law of Attraction</h3>
+
+                <div class="slide-count">
+                    22 Slides · Educational Presentation
+                </div>
+
+            </div>
+
+            <div class="project-body">
+
+                <p>
+                    A self-created presentation exploring positive
+                    affirmations, visualization, gratitude,
+                    motivational perspectives and personal growth.
+                </p>
+
+                <div class="tags">
+                    <span class="tag">Motivation</span>
+                    <span class="tag">Gratitude</span>
+                    <span class="tag">Personal Growth</span>
+                    <span class="tag">Presentation Design</span>
+                </div>
+
+                <a href="LAW%20of%20ATTRACTION.pdf"
+                   target="_blank"
+                   rel="noopener"
+                   class="btn btn-primary">
+                    View Presentation ↗
+                </a>
+
+            </div>
+
+        </article>
+
+    </div>
+
+</section>
+
+<!-- PERSONAL INITIATIVES -->
+
+<section class="section container" id="initiatives">
+
+    <div class="section-heading reveal">
+        <div class="section-kicker">04 / Personal Initiatives</div>
+        <h2>Learning Beyond the Classroom</h2>
+    </div>
+
+    <div class="initiative reveal">
+
+        <div class="initiative-number">
+            <strong>20+</strong>
+            <span>Informal Sessions</span>
+        </div>
+
+        <div class="initiative-content">
+
+            <h3>Wellness & Personal Development Sessions</h3>
+
+            <p>
+                Conducted informal sessions for friends and family
+                around yoga, meditation, motivation and personal
+                development. These initiatives helped me explore
+                knowledge sharing, communication and guiding others.
+            </p>
+
+            <div class="tags">
+                <span class="tag">Yoga</span>
+                <span class="tag">Meditation</span>
+                <span class="tag">Motivation</span>
+                <span class="tag">Knowledge Sharing</span>
+            </div>
+
+        </div>
+
+    </div>
+
 </section>
 
 <!-- EDUCATION -->
 
-<section id="education" class="container" style="padding-top:0;">
+<section id="education" class="section container">
 
-    <div class="section-label">Academic Background</div>
-    <h2 class="section-title">Education & Certification</h2>
+    <div class="section-heading reveal">
+        <div class="section-kicker">05 / Qualifications</div>
+        <h2>Education & Certification</h2>
+        <p>
+            My academic foundation and relevant learning journey.
+        </p>
+    </div>
 
-    <div class="education-grid">
+    <div class="education-grid reveal">
 
-        <div class="education-card">
-            <h3>B.Tech – Computer Science Engineering</h3>
-            <p>Chitkara University, Himachal Pradesh</p>
-            <p class="date">2021 – 2025</p>
-        </div>
+        <article class="card education-card">
 
-        <div class="education-card">
-            <h3>Train the Competent Wellness Coach</h3>
-            <p>Midas Touch, Rishikesh</p>
-            <p class="date">23 June – 3 July 2023</p>
+            <div class="card-label">Academic Qualification</div>
+
+            <span class="education-date">2021 — 2025</span>
+
+            <h3>Computer Science Engineering</h3>
+
+            <p class="institute">
+                Chitkara University, Himachal Pradesh
+            </p>
+
             <p>
-                Programme covering yoga, meditation,
-                communication, coaching, leadership,
+                Academic background in computer science,
+                software development, analytical thinking,
+                project collaboration and problem-solving.
+            </p>
+
+        </article>
+
+        <article class="card education-card">
+
+            <div class="card-label">Professional Learning</div>
+
+            <span class="education-date">
+                23 June — 3 July 2023
+            </span>
+
+            <h3>Train the Competent Wellness Coach</h3>
+
+            <p class="institute">
+                Midas Touch, Rishikesh
+            </p>
+
+            <p>
+                Programme covering wellness coaching, yoga,
+                meditation, communication, leadership,
                 motivation and personal development.
             </p>
+
+        </article>
+
+    </div>
+
+</section>
+
+<!-- RESUME -->
+
+<section id="resume" class="section container">
+
+    <div class="resume-panel reveal">
+
+        <div class="resume-content">
+
+            <div class="card-label">06 / Professional Profile</div>
+
+            <h2>Explore My Resume</h2>
+
+            <p>
+                View my complete academic background,
+                professional experience, technical skills,
+                projects and certifications in my original resume.
+            </p>
+
+        </div>
+
+        <div class="resume-buttons">
+
+            <a href="Rahul_Goyal_Resume.pdf"
+               target="_blank"
+               rel="noopener"
+               class="btn btn-white">
+                View Resume ↗
+            </a>
+
+            <a href="Rahul_Goyal_Resume.pdf"
+               download="Rahul_Goyal_Resume.pdf"
+               class="btn btn-outline">
+                ↓ Download Resume
+            </a>
+
         </div>
 
     </div>
+
 </section>
 
 <!-- CONTACT -->
 
-<section id="contact" class="contact-section">
+<section id="contact" class="section container">
 
-    <h2>Let's Connect</h2>
+    <div class="section-heading reveal">
 
-    <p>
-        Open to opportunities in Learning & Development
-        and related learning roles.
-    </p>
+        <div class="section-kicker">07 / Get In Touch</div>
 
-    <div class="contact-links">
+        <h2>Let's Build Meaningful Learning Experiences</h2>
 
-        <a href="mailto:rahulgoyalrg1001@gmail.com">
-            Email Me
+        <p>
+            Open to opportunities in Learning & Development,
+            Training Coordination and Employee Learning.
+            I would be happy to connect and discuss potential opportunities.
+        </p>
+
+    </div>
+
+    <div class="contact-grid reveal">
+
+        <a href="mailto:rahulgoyalrg1001@gmail.com"
+           class="contact-card">
+
+            <div class="contact-icon" aria-hidden="true">✉</div>
+
+            <h3>Email</h3>
+
+            <p>rahulgoyalrg1001@gmail.com</p>
+
+            <span class="contact-link">Send a Message ↗</span>
+
         </a>
 
-        <a href="tel:+917710242183">
-            Call Me
+        <a href="tel:+917710242183"
+           class="contact-card">
+
+            <div class="contact-icon" aria-hidden="true">☎</div>
+
+            <h3>Phone</h3>
+
+            <p>+91 77102 42183</p>
+
+            <span class="contact-link">Make a Call ↗</span>
+
         </a>
 
-        <a href="https://www.linkedin.com/in/rgrahul/"
+        <a href="https://www.linkedin.com/in/rgrahulgoyal/"
            target="_blank"
-           rel="noopener">
-            LinkedIn Profile ↗
+           rel="noopener"
+           class="contact-card">
+
+            <div class="contact-icon" aria-hidden="true">
+                <strong>in</strong>
+            </div>
+
+            <h3>LinkedIn</h3>
+
+            <p>Connect with me professionally</p>
+
+            <span class="contact-link">Visit Profile ↗</span>
+
         </a>
 
     </div>
 
 </section>
 
+</main>
+
+<!-- FOOTER -->
+
 <footer>
-    <p>© 2026 Rahul Goyal | Learning & Development Portfolio</p>
+
+    <div class="container">
+
+        <div class="footer-top">
+
+            <div>
+                <h3>Rahul Goyal</h3>
+                <p>
+                    Learning Today. Developing Tomorrow.
+                </p>
+            </div>
+
+            <div class="footer-links">
+                <a href="#about">About</a>
+                <a href="#projects">Projects</a>
+                <a href="#resume">Resume</a>
+                <a href="#contact">Contact</a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+
+            <span>
+                © <span id="year">2026</span> Rahul Goyal.
+                All rights reserved.
+            </span>
+
+            <span>
+                Personal Learning & Development Portfolio
+            </span>
+
+        </div>
+
+    </div>
+
 </footer>
+
+<button id="backTop" aria-label="Back to top" title="Back to top">
+    ↑
+</button>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+/* Current year */
+
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+/* Light and dark mode */
+
+const themeButton = document.getElementById("themeButton");
+
+function applyTheme(theme) {
+    document.documentElement.setAttribute("data-theme", theme);
+
+    themeButton.textContent =
+        theme === "dark" ? "☀" : "☾";
+
+    themeButton.setAttribute(
+        "aria-label",
+        theme === "dark"
+            ? "Switch to light mode"
+            : "Switch to dark mode"
+    );
+}
+
+let savedTheme = "light";
+
+try {
+    savedTheme = localStorage.getItem("portfolio-theme") || "light";
+} catch(error) {}
+
+applyTheme(savedTheme);
+
+themeButton.addEventListener("click", function() {
+
+    const currentTheme =
+        document.documentElement.getAttribute("data-theme");
+
+    const newTheme =
+        currentTheme === "dark" ? "light" : "dark";
+
+    applyTheme(newTheme);
+
+    try {
+        localStorage.setItem("portfolio-theme", newTheme);
+    } catch(error) {}
+
+});
+
+/* Mobile navigation */
+
+const menuButton = document.getElementById("menuButton");
+const navLinks = document.getElementById("navLinks");
+
+function closeMenu() {
+    navLinks.classList.remove("open");
+    menuButton.setAttribute("aria-expanded", "false");
+    menuButton.setAttribute("aria-label", "Open navigation menu");
+    menuButton.textContent = "☰";
+}
+
+menuButton.addEventListener("click", function() {
+
+    const isOpen = navLinks.classList.toggle("open");
+
+    menuButton.setAttribute("aria-expanded", String(isOpen));
+
+    menuButton.setAttribute(
+        "aria-label",
+        isOpen ? "Close navigation menu" : "Open navigation menu"
+    );
+
+    menuButton.textContent = isOpen ? "×" : "☰";
+
+});
+
+document.querySelectorAll(".nav-links a").forEach(function(link) {
+
+    link.addEventListener("click", closeMenu);
+
+});
+
+document.addEventListener("keydown", function(event) {
+
+    if(event.key === "Escape") {
+        closeMenu();
+    }
+
+});
+
+/* Scroll progress and back-to-top */
+
+const progress = document.getElementById("progress");
+const backTop = document.getElementById("backTop");
+
+function updateScroll() {
+
+    const scrollTop = window.scrollY;
+
+    const totalHeight =
+        document.documentElement.scrollHeight - window.innerHeight;
+
+    const percentage =
+        totalHeight > 0 ? (scrollTop / totalHeight) * 100 : 0;
+
+    progress.style.width =
+        Math.min(100, Math.max(0, percentage)) + "%";
+
+    backTop.classList.toggle("visible", scrollTop > 500);
+
+}
+
+window.addEventListener("scroll", updateScroll, {passive:true});
+window.addEventListener("resize", updateScroll);
+
+updateScroll();
+
+backTop.addEventListener("click", function() {
+
+    const reduceMotion =
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    window.scrollTo({
+        top: 0,
+        behavior: reduceMotion ? "auto" : "smooth"
+    });
+
+});
+
+/* Reveal animation */
+
+const reducedMotion =
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+if("IntersectionObserver" in window && !reducedMotion) {
+
+    const observer = new IntersectionObserver(function(entries) {
+
+        entries.forEach(function(entry) {
+
+            if(entry.isIntersecting) {
+
+                entry.target.classList.add("revealed");
+                observer.unobserve(entry.target);
+
+            }
+
+        });
+
+    }, {
+        threshold: 0.08
+    });
+
+    document.querySelectorAll(".reveal").forEach(function(element) {
+
+        element.classList.add("reveal-ready");
+        observer.observe(element);
+
+    });
+
+}
+
+</script>
 
 </body>
 </html>
