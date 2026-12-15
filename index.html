@@ -2,327 +2,797 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rahul Goyal | Learning & Development Portfolio</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            scroll-behavior: smooth;
-        }
+<title>Rahul Goyal | L&D Portfolio</title>
 
-        body {
-            font-family: Arial, sans-serif;
-            background: #f5f7fb;
-            color: #263248;
-            line-height: 1.6;
-        }
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-        header {
-            background: #142b4a;
-            color: white;
-            text-align: center;
-            padding: 65px 20px;
-        }
+<style>
+:root {
+    --navy: #101c32;
+    --blue: #315efb;
+    --light-blue: #eaf0ff;
+    --text: #263247;
+    --muted: #68758a;
+    --white: #ffffff;
+    --background: #f6f8fc;
+    --border: #e7ebf2;
+}
 
-        header h1 {
-            font-size: 38px;
-            margin-bottom: 10px;
-        }
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
 
-        header p {
-            font-size: 18px;
-            color: #dce7f5;
-        }
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.7;
+}
 
-        nav {
-            background: #203e63;
-            padding: 15px;
-            text-align: center;
-            position: sticky;
-            top: 0;
-            z-index: 10;
-        }
+h1, h2, h3, h4 {
+    font-family: 'Manrope', sans-serif;
+}
 
-        nav a {
-            color: white;
-            text-decoration: none;
-            margin: 0 13px;
-            font-size: 15px;
-        }
+a {
+    text-decoration: none;
+}
 
-        nav a:hover {
-            color: #a9d2ff;
-        }
+/* NAVIGATION */
 
-        .container {
-            max-width: 1050px;
-            margin: auto;
-            padding: 35px 20px;
-        }
+.navbar {
+    background: rgba(255,255,255,0.96);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(10px);
+}
 
-        section {
-            margin-bottom: 35px;
-            background: white;
-            padding: 30px;
-            border-radius: 12px;
-            box-shadow: 0 3px 15px rgba(0,0,0,0.06);
-        }
+.nav-inner {
+    max-width: 1120px;
+    margin: auto;
+    padding: 17px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
 
-        h2 {
-            color: #173b63;
-            margin-bottom: 18px;
-            border-bottom: 2px solid #e5edf6;
-            padding-bottom: 10px;
-        }
+.logo {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 800;
+    font-size: 21px;
+    color: var(--navy);
+}
 
-        .skills, .projects {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 18px;
-        }
+.logo span {
+    color: var(--blue);
+}
 
-        .card {
-            background: #f5f8fc;
-            padding: 20px;
-            border-radius: 10px;
-            border: 1px solid #e1e9f2;
-        }
+.nav-links {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+}
 
-        .card h3 {
-            color: #173b63;
-            margin-bottom: 10px;
-        }
+.nav-links a {
+    color: #526077;
+    font-size: 14px;
+    font-weight: 600;
+}
 
-        .card p {
-            margin-bottom: 12px;
-        }
+.nav-links a:hover {
+    color: var(--blue);
+}
 
-        .button {
-            display: inline-block;
-            background: #1c4d7d;
-            color: white;
-            text-decoration: none;
-            padding: 10px 17px;
-            border-radius: 6px;
-            margin-top: 8px;
-            font-size: 14px;
-        }
+/* HERO */
 
-        .button:hover {
-            background: #123657;
-        }
+.hero {
+    background:
+        radial-gradient(circle at 85% 20%, #284a83 0, transparent 35%),
+        linear-gradient(125deg, #101c32, #172c4e);
+    color: white;
+    padding: 100px 24px 90px;
+}
 
-        .contact a {
-            color: #1c4d7d;
-            text-decoration: none;
-        }
+.hero-inner {
+    max-width: 1050px;
+    margin: auto;
+}
 
-        footer {
-            background: #142b4a;
-            color: white;
-            text-align: center;
-            padding: 22px;
-            font-size: 14px;
-        }
+.eyebrow {
+    display: inline-block;
+    color: #c6d6ff;
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 30px;
+    padding: 7px 14px;
+    font-size: 12px;
+    letter-spacing: 1.3px;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+}
 
-        ul {
-            padding-left: 22px;
-        }
+.hero h1 {
+    font-size: clamp(40px, 7vw, 66px);
+    line-height: 1.12;
+    letter-spacing: -2px;
+    margin-bottom: 15px;
+}
 
-        @media (max-width: 600px) {
-            header h1 {
-                font-size: 29px;
-            }
+.hero h1 span {
+    color: #8eacff;
+}
 
-            nav a {
-                display: inline-block;
-                margin: 5px 8px;
-            }
+.hero h2 {
+    font-size: clamp(18px, 3vw, 25px);
+    font-weight: 500;
+    color: #d7e2f7;
+    margin-bottom: 22px;
+}
 
-            section {
-                padding: 22px;
-            }
-        }
-    </style>
+.hero-description {
+    max-width: 650px;
+    color: #c3cee0;
+    font-size: 16px;
+    margin-bottom: 32px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 13px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 21px;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 700;
+    transition: 0.2s ease;
+}
+
+.btn-primary {
+    background: var(--blue);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #2149d8;
+    transform: translateY(-2px);
+}
+
+.btn-outline {
+    border: 1px solid #8294b2;
+    color: white;
+}
+
+.btn-outline:hover {
+    background: rgba(255,255,255,0.1);
+}
+
+/* COMMON SECTIONS */
+
+.container {
+    max-width: 1050px;
+    margin: auto;
+    padding: 75px 24px;
+}
+
+.section-label {
+    color: var(--blue);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.section-title {
+    font-size: 31px;
+    color: var(--navy);
+    margin-bottom: 15px;
+    letter-spacing: -0.8px;
+}
+
+.section-intro {
+    color: var(--muted);
+    max-width: 700px;
+    margin-bottom: 30px;
+}
+
+/* ABOUT */
+
+.about-box {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 35px;
+    align-items: start;
+}
+
+.about-text p {
+    color: var(--muted);
+    margin-bottom: 15px;
+}
+
+.about-highlight {
+    background: var(--light-blue);
+    border: 1px solid #dce5ff;
+    padding: 25px;
+    border-radius: 12px;
+}
+
+.about-highlight h3 {
+    color: var(--navy);
+    font-size: 17px;
+    margin-bottom: 12px;
+}
+
+.about-highlight p {
+    color: #52617c;
+    font-size: 14px;
+}
+
+/* SKILLS */
+
+.skills-section {
+    background: white;
+}
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.skill-card {
+    border: 1px solid var(--border);
+    background: #fff;
+    padding: 22px;
+    border-radius: 10px;
+    transition: 0.2s ease;
+}
+
+.skill-card:hover {
+    border-color: #b8c9ff;
+    transform: translateY(-3px);
+}
+
+.skill-number {
+    color: var(--blue);
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.skill-card h3 {
+    font-size: 16px;
+    color: var(--navy);
+    margin-bottom: 8px;
+}
+
+.skill-card p {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+/* PROJECTS */
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.project-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 27px;
+    display: flex;
+    flex-direction: column;
+    min-height: 280px;
+    transition: 0.2s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(20,40,80,0.07);
+}
+
+.project-tag {
+    color: var(--blue);
+    background: var(--light-blue);
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 18px;
+    width: fit-content;
+}
+
+.project-card h3 {
+    color: var(--navy);
+    font-size: 19px;
+    margin-bottom: 10px;
+}
+
+.project-card p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.project-card .btn {
+    align-self: flex-start;
+    margin-top: auto;
+}
+
+/* EXPERIENCE / INITIATIVES */
+
+.initiative-box {
+    background: white;
+    border: 1px solid var(--border);
+    padding: 27px;
+    border-radius: 12px;
+}
+
+.initiative-box h3 {
+    color: var(--navy);
+    margin-bottom: 9px;
+}
+
+.initiative-box p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* EDUCATION */
+
+.education-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.education-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 25px;
+}
+
+.education-card h3 {
+    color: var(--navy);
+    font-size: 17px;
+    margin-bottom: 8px;
+}
+
+.education-card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.date {
+    color: var(--blue) !important;
+    font-weight: 700;
+    margin-top: 9px;
+}
+
+/* CONTACT */
+
+.contact-section {
+    background: var(--navy);
+    color: white;
+    text-align: center;
+    padding: 70px 24px;
+}
+
+.contact-section h2 {
+    font-size: 31px;
+    margin-bottom: 12px;
+}
+
+.contact-section > p {
+    color: #c1cee3;
+    margin-bottom: 28px;
+}
+
+.contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.contact-links a {
+    color: white;
+    border: 1px solid #536987;
+    border-radius: 7px;
+    padding: 10px 16px;
+    font-size: 13px;
+}
+
+.contact-links a:hover {
+    background: #29456d;
+}
+
+footer {
+    background: #0b1425;
+    color: #9eabc0;
+    text-align: center;
+    padding: 20px;
+    font-size: 12px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 750px) {
+    .nav-inner {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .nav-links {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .hero {
+        padding: 75px 22px;
+    }
+
+    .about-box,
+    .skills-grid,
+    .project-grid,
+    .education-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .container {
+        padding: 55px 20px;
+    }
+
+    .section-title {
+        font-size: 26px;
+    }
+}
+
+@media(max-width: 400px) {
+    .nav-links {
+        gap: 10px;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    .hero h1 {
+        letter-spacing: -1px;
+    }
+}
+</style>
 </head>
 
 <body>
 
-    <header>
-        <h1>Rahul Goyal</h1>
-        <p>Aspiring Learning & Development Professional</p>
-        <p>Learning | Training | Personal Development</p>
-    </header>
+<!-- NAVIGATION -->
 
-    <nav>
-        <a href="#about">About</a>
-        <a href="#skills">Skills</a>
-        <a href="#projects">Projects</a>
-        <a href="#education">Education</a>
-        <a href="#contact">Contact</a>
-    </nav>
+<nav class="navbar">
+    <div class="nav-inner">
+        <a href="#" class="logo">RAHUL<span>.</span></a>
 
-    <main class="container">
+        <div class="nav-links">
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#education">Education</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </div>
+</nav>
 
-        <section id="about">
-            <h2>About Me</h2>
+<!-- HERO SECTION -->
+
+<header class="hero">
+    <div class="hero-inner">
+
+        <div class="eyebrow">
+            Learning & Development Portfolio
+        </div>
+
+        <h1>Rahul <span>Goyal</span></h1>
+
+        <h2>Computer Science Engineering Graduate | Aspiring L&D Professional</h2>
+
+        <p class="hero-description">
+            Passionate about learning, people development and creating
+            meaningful learning experiences. Interested in training
+            coordination, coaching, communication and employee development.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="#projects" class="btn btn-primary">
+                Explore My Projects
+            </a>
+
+            <a href="#contact" class="btn btn-outline">
+                Get in Touch
+            </a>
+        </div>
+
+    </div>
+</header>
+
+<!-- ABOUT -->
+
+<section id="about" class="container">
+
+    <div class="section-label">Introduction</div>
+    <h2 class="section-title">About Me</h2>
+
+    <div class="about-box">
+
+        <div class="about-text">
             <p>
-                I am an aspiring Learning & Development professional with
-                an academic background in Computer Science Engineering
-                and a strong interest in learning, training, coaching,
-                communication and personal development.
-            </p>
-            <p>
-                I have completed a wellness coaching programme and have
-                conducted more than 20 informal learning and wellness
-                sessions for friends and family. I enjoy helping people
-                learn, build confidence and develop a positive mindset.
-            </p>
-            <p>
-                I am looking forward to beginning my professional journey
-                in Learning & Development, where I can contribute to
-                employee learning and organizational development.
-            </p>
-        </section>
-
-        <section id="skills">
-            <h2>Skills & Areas of Interest</h2>
-
-            <div class="skills">
-                <div class="card">
-                    <h3>Communication</h3>
-                    <p>Verbal communication, active listening and interpersonal skills.</p>
-                </div>
-
-                <div class="card">
-                    <h3>Coaching & Motivation</h3>
-                    <p>Personal development, motivation and wellness coaching.</p>
-                </div>
-
-                <div class="card">
-                    <h3>Learning & Development</h3>
-                    <p>Interest in training coordination, employee learning and development.</p>
-                </div>
-
-                <div class="card">
-                    <h3>Presentation Skills</h3>
-                    <p>Creating educational presentations and organizing learning content.</p>
-                </div>
-            </div>
-        </section>
-
-        <section id="projects">
-            <h2>My Learning Projects</h2>
-
-            <p>
-                These are self-created educational presentations developed
-                to explore topics related to mindset, wellness and personal development.
+                I am a Computer Science Engineering graduate from
+                Chitkara University with a strong interest in Learning
+                & Development, employee learning and personal growth.
             </p>
 
-            <div class="projects">
+            <p>
+                My interest in human development led me to complete
+                a wellness coaching programme, where I explored
+                communication, coaching, yoga, meditation, motivation
+                and leadership.
+            </p>
 
-                <div class="card">
-                    <h3>Understand Your Mind and Wellness</h3>
-                    <p><strong>21 Slides</strong></p>
-                    <p>
-                        An educational presentation covering the conscious,
-                        subconscious and unconscious mind, thought patterns,
-                        state of mind and wellness.
-                    </p>
-                    <a class="button"
-                       href="Understand%20your%20Mind%20and%20Wellness.pdf"
-                       target="_blank"
-                       rel="noopener">
-                        View Presentation
-                    </a>
-                </div>
+            <p>
+                I have also created educational presentations and
+                conducted more than 20 informal sessions for friends
+                and family around wellness and personal development.
+            </p>
 
-                <div class="card">
-                    <h3>Law of Attraction</h3>
-                    <p><strong>22 Slides</strong></p>
-                    <p>
-                        A presentation exploring positive affirmations,
-                        visualization, gratitude, positivity and personal growth.
-                    </p>
-                    <a class="button"
-                       href="LAW%20of%20ATTRACTION.pdf"
-                       target="_blank"
-                       rel="noopener">
-                        View Presentation
-                    </a>
-                </div>
+            <p>
+                I am keen to begin my professional journey in
+                Learning & Development and contribute to structured
+                learning initiatives within an organization.
+            </p>
+        </div>
 
-                <div class="card">
-                    <h3>Informal Wellness Sessions</h3>
-                    <p><strong>20+ Sessions</strong></p>
-                    <p>
-                        Informal sessions conducted for friends and family
-                        around yoga, meditation, motivation and personal development.
-                    </p>
-                </div>
+        <div class="about-highlight">
+            <h3>My Professional Interest</h3>
+            <p>
+                Learning & Development<br><br>
+                Training Coordination<br><br>
+                Employee Onboarding<br><br>
+                Coaching & Communication<br><br>
+                Learning Content Development
+            </p>
+        </div>
 
-            </div>
-        </section>
+    </div>
+</section>
 
-        <section id="education">
-            <h2>Education & Certification</h2>
+<!-- SKILLS -->
 
-            <div class="card">
-                <h3>B.Tech – Computer Science Engineering</h3>
-                <p>Chitkara University, Himachal Pradesh</p>
-                <p>2021 – 2025</p>
-            </div>
+<section id="skills" class="skills-section">
+    <div class="container">
 
-            <br>
+        <div class="section-label">What I Bring</div>
+        <h2 class="section-title">Skills & Competencies</h2>
 
-            <div class="card">
-                <h3>Train the Competent Wellness Coach</h3>
-                <p>Midas Touch, Rishikesh</p>
-                <p>23 June – 3 July 2023</p>
+        <p class="section-intro">
+            Areas of interest and foundational capabilities that
+            I am continuously developing for a career in L&D.
+        </p>
+
+        <div class="skills-grid">
+
+            <div class="skill-card">
+                <div class="skill-number">01 / COMMUNICATION</div>
+                <h3>Communication Skills</h3>
                 <p>
-                    Programme covering yoga, meditation, communication,
-                    coaching, leadership, motivation and personal development.
+                    Verbal communication, active listening and
+                    interpersonal interaction.
                 </p>
             </div>
-        </section>
 
-        <section id="contact" class="contact">
-            <h2>Contact Me</h2>
+            <div class="skill-card">
+                <div class="skill-number">02 / PEOPLE</div>
+                <h3>Coaching & Motivation</h3>
+                <p>
+                    Interest in personal development, motivation
+                    and wellness coaching.
+                </p>
+            </div>
+
+            <div class="skill-card">
+                <div class="skill-number">03 / LEARNING</div>
+                <h3>Learning & Development</h3>
+                <p>
+                    Training coordination, employee learning
+                    and development initiatives.
+                </p>
+            </div>
+
+            <div class="skill-card">
+                <div class="skill-number">04 / CONTENT</div>
+                <h3>Presentation Development</h3>
+                <p>
+                    Creating structured educational content
+                    and learning presentations.
+                </p>
+            </div>
+
+            <div class="skill-card">
+                <div class="skill-number">05 / ANALYTICAL</div>
+                <h3>Analytical Thinking</h3>
+                <p>
+                    A Computer Science academic foundation
+                    with a structured approach to problem-solving.
+                </p>
+            </div>
+
+            <div class="skill-card">
+                <div class="skill-number">06 / GROWTH</div>
+                <h3>Continuous Learning</h3>
+                <p>
+                    Curiosity, adaptability and commitment
+                    to continuous personal and professional growth.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- PROJECTS -->
+
+<section id="projects" class="container">
+
+    <div class="section-label">My Work</div>
+    <h2 class="section-title">Learning Projects</h2>
+
+    <p class="section-intro">
+        Self-created educational presentations exploring
+        mindset, wellness and personal development.
+    </p>
+
+    <div class="project-grid">
+
+        <div class="project-card">
+            <div class="project-tag">21 SLIDES · WELLNESS</div>
+
+            <h3>Understand Your Mind and Wellness</h3>
 
             <p>
-                <strong>Email:</strong>
-                <a href="mailto:rahulgoyalrg1001@gmail.com">
-                    rahulgoyalrg1001@gmail.com
-                </a>
+                An educational presentation exploring the conscious,
+                subconscious and unconscious mind, thought patterns,
+                state of mind and wellness.
             </p>
+
+            <a class="btn btn-primary"
+               href="Understand%20your%20Mind%20and%20Wellness.pdf"
+               target="_blank"
+               rel="noopener">
+                View Presentation ↗
+            </a>
+        </div>
+
+        <div class="project-card">
+            <div class="project-tag">22 SLIDES · PERSONAL DEVELOPMENT</div>
+
+            <h3>Law of Attraction</h3>
 
             <p>
-                <strong>Phone:</strong>
-                <a href="tel:+917710242183">
-                    +91 7710242183
-                </a>
+                A presentation exploring positive affirmations,
+                visualization, gratitude, positivity and
+                personal growth.
             </p>
 
+            <a class="btn btn-primary"
+               href="LAW%20of%20ATTRACTION.pdf"
+               target="_blank"
+               rel="noopener">
+                View Presentation ↗
+            </a>
+        </div>
+
+    </div>
+</section>
+
+<!-- INFORMAL INITIATIVES -->
+
+<section class="container" style="padding-top:0;">
+
+    <div class="section-label">Personal Initiatives</div>
+    <h2 class="section-title">Wellness & Learning Sessions</h2>
+
+    <div class="initiative-box">
+        <h3>20+ Informal Sessions</h3>
+
+        <p>
+            Conducted informal sessions for friends and family
+            around yoga, meditation, motivation and personal
+            development. These experiences helped me develop
+            an interest in guiding others and sharing knowledge.
+        </p>
+    </div>
+</section>
+
+<!-- EDUCATION -->
+
+<section id="education" class="container" style="padding-top:0;">
+
+    <div class="section-label">Academic Background</div>
+    <h2 class="section-title">Education & Certification</h2>
+
+    <div class="education-grid">
+
+        <div class="education-card">
+            <h3>B.Tech – Computer Science Engineering</h3>
+            <p>Chitkara University, Himachal Pradesh</p>
+            <p class="date">2021 – 2025</p>
+        </div>
+
+        <div class="education-card">
+            <h3>Train the Competent Wellness Coach</h3>
+            <p>Midas Touch, Rishikesh</p>
+            <p class="date">23 June – 3 July 2023</p>
             <p>
-                <strong>LinkedIn:</strong>
-                <a href="https://www.linkedin.com/in/rgrahul/"
-                   target="_blank"
-                   rel="noopener">
-                    Visit my LinkedIn Profile
-                </a>
+                Programme covering yoga, meditation,
+                communication, coaching, leadership,
+                motivation and personal development.
             </p>
-        </section>
+        </div>
 
-    </main>
+    </div>
+</section>
 
-    <footer>
-        <p>© 2026 Rahul Goyal. All Rights Reserved.</p>
-        <p>Learning Today | Growing Tomorrow</p>
-    </footer>
+<!-- CONTACT -->
+
+<section id="contact" class="contact-section">
+
+    <h2>Let's Connect</h2>
+
+    <p>
+        Open to opportunities in Learning & Development
+        and related learning roles.
+    </p>
+
+    <div class="contact-links">
+
+        <a href="mailto:rahulgoyalrg1001@gmail.com">
+            Email Me
+        </a>
+
+        <a href="tel:+917710242183">
+            Call Me
+        </a>
+
+        <a href="https://www.linkedin.com/in/rgrahul/"
+           target="_blank"
+           rel="noopener">
+            LinkedIn Profile ↗
+        </a>
+
+    </div>
+
+</section>
+
+<footer>
+    <p>© 2026 Rahul Goyal | Learning & Development Portfolio</p>
+</footer>
 
 </body>
 </html>
